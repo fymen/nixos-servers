@@ -1,0 +1,43 @@
+name: 提交维护需求
+description: 描述目标、涉及的主机和验收条件，供每日维护任务评估。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿填写密钥、节点链接、私人文件或未经脱敏的日志。
+        仅需方案选 `task:plan`，低风险开发选 `task:implement`。批准当前具体改动时再加 `auth:approved`。暂停用 `control:paused`。当前仅本地验证。
+        表单本身不会授权修改。更改标题或正文后，请重新添加对应标签。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想解决什么问题
+      description: 描述当前情况和希望看到的结果。
+      placeholder: 例如修正恢复指南中已经失效的链接。
+    validations:
+      required: true
+  - type: dropdown
+    id: hosts
+    attributes:
+      label: 适用范围
+      multiple: true
+      options:
+        - 仓库通用或待确认
+        - vps
+        - oracle-vps
+        - racknerd-vps
+        - 104-vps
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 怎样算完成
+      placeholder: 例如所有链接可访问，本项目主机的系统配置保持不变。
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 限制和补充
+      placeholder: 例如不重新编译软件、不修改其他主机。请勿附带凭证。
+  - type: markdown
+    attributes:
+      value: |
+        保留 priority:high 给紧急工作。正式移交前，此仓库不会自动处理请求。
+        主机标签和表单不能扩大权限。

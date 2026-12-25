@@ -1,7 +1,7 @@
 #+title: nixos-servers · 服务器迁移
 
 本仓库处于并行验证阶段。生产配置和发布入口仍在 [[https://github.com/fymen/play-with-nixOS][play-with-nixOS]]。
-这里仅导出 =lib.migration= 供离线检查。当前没有可激活的系统或发布工作流。
+已提供完整 =nixosConfigurations= 候选，现阶段仅用于本地核对，禁止对生产主机激活。
 
 * 范围
 
@@ -12,19 +12,25 @@
 | racknerd-vps | 中继与监控 | 是 | switch |
 | vps | 独立服务与缓存构建 | 否 | 手动 |
 
-* 本地验证
 
-需要 Nix、GNU Make、Python 3.11 及以上版本和 Git。以下前两条命令不使用网络或其他仓库。
+* 本地验证
+先准备 Git、Nix 和锁定依赖。仓库根目录提供以下入口。
 
 #+begin_src sh
+make inspect
 make check
-make report
-# 可选。在有原仓库和已缓存输入的机器上复核固定历史提交。
+make lint
+make unit
+make verify HOST=vps FORMAT=json
+make cost HOST=vps FORMAT=json
 make compare SOURCE=../play-with-nixOS
+make parity SOURCE=../play-with-nixOS
 #+end_src
 
-[[file:inventory/hosts.json][主机清单]]只收录非敏感字段。[[file:migration/baseline.json][迁移基线]]绑定原提交、锁文件、主机目录、断言名称和系统派生路径的 SHA-256。
-=make compare= 从固定 Git 对象读取并离线求值，输入缺失会报错。输出不包含 Nix store 路径或私有输入。
-该检查验证基线能否复现。新系统配置迁入后还要比较候选值和实际运行行为。
+=compare= 验证旧提交。=parity= 还对照新系统实际求值结果。=cost= 是离线预览，未缓存时包含其他历史工作量，不代表新增编译。=make scan-secrets= 需要 gitleaks。完整工具环境可用 =nix develop --no-update-lock-file= 进入。详情见 [[file:docs/decisions/0002-local-candidates.org][本地验证和移交条件]]。
 
-下一步见 [[file:docs/decisions/0001-parallel-migration.org][迁移决策]]。
+* 公开候选与首个 PR
+
+公开分支从本仓最初的主线提交独立生成。旧仓固定快照继续提供硬件、连接参数与授权公钥等数据，位置见 [[file:migration/artifacts.nix][迁移适配文件]]。该文件只适用于已经核验的源版本。更换来源前逐项复核字段位置与断言。原生产仓库继续负责密文和中继用户管理。
+
+初始主线没有系统输出。首次比较会从已知初始提交核对迁移清单摘要，按其中的固定原仓提交求值四台服务器，再逐机核对派生摘要。找不到可信基线时检查失败。后续 PR 直接与本仓主线比较。CI 只读，不推送缓存或发布分支。真实合并、生产身份与实机移交需要独立验收。

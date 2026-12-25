@@ -1,0 +1,27 @@
+services:
+  xianyu:
+    image: xianyu-auto-reply:da31f26aed60df936d3974be024b918899058b2c
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    mem_limit: 1400m
+    shm_size: 256m
+    ulimits:
+      core: 0
+    ports:
+      - "127.0.0.1:9000:8090"
+    environment:
+      ENABLE_HEADFUL: "true"
+      ENABLE_VNC: "false"
+      SQL_LOG_ENABLED: "false"
+      USE_XVFB: "true"
+    entrypoint: ["/bin/bash", "-ec"]
+    command: ["PYTHONPATH=/app python /run/xianyu-bootstrap.py && exec /app/entrypoint.sh"]
+    volumes:
+      - /var/lib/xianyu-auto-reply/data:/app/data
+      - /var/lib/xianyu-auto-reply/logs:/app/logs
+      - /var/lib/xianyu-auto-reply/backups:/app/backups
+      - /var/lib/xianyu-auto-reply/uploads:/app/static/uploads
+      - /var/lib/xianyu-auto-reply/trajectory_history:/app/trajectory_history
+      - /etc/xianyu-auto-reply/admin-password:/run/credentials/admin-password:ro
+      - ./xianyu-bootstrap.py:/run/xianyu-bootstrap.py:ro

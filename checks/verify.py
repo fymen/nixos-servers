@@ -18,7 +18,7 @@ def run(*cmd, timeout=30):
 def evaluate():
     expr = """
     let
-      outputs = (import ./flake.nix).outputs { self = {}; };
+      outputs = (import ./flake.nix).outputs { self = {}; nixpkgs = {}; home-manager = {}; };
       report = outputs.lib.migration;
       hosts = builtins.fromJSON (builtins.readFile ./inventory/hosts.json);
       baseline = builtins.fromJSON (builtins.readFile ./migration/baseline.json);
@@ -29,7 +29,7 @@ def evaluate():
         && rejects { inherit baseline; hosts = builtins.removeAttrs hosts [ name ]; }
         && rejects { inherit hosts; baseline = baseline // { schema = 0; }; };
     in
-    assert builtins.attrNames outputs == [ "lib" ];
+    assert builtins.attrNames outputs.nixosConfigurations == report.names;
     assert report.mode == "offline" && !report.deploymentEnabled;
     assert builtins.all invalid report.names;
     report
