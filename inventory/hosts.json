@@ -1,0 +1,46 @@
+{
+  "104-vps": {
+    "system": "x86_64-linux",
+    "desktop": null,
+    "ci": "publish",
+    "useHomeManager": false,
+    "useComin": true,
+    "useStylix": false,
+    "useAgenix": true,
+    "allowSystemSubstitutes": true,
+    "stateVersion": "26.11"
+  },
+  "oracle-vps": {
+    "system": "x86_64-linux",
+    "desktop": null,
+    "ci": "publish",
+    "useHomeManager": true,
+    "useComin": true,
+    "useStylix": false,
+    "useAgenix": true,
+    "allowSystemSubstitutes": true,
+    "stateVersion": "26.05"
+  },
+  "racknerd-vps": {
+    "system": "x86_64-linux",
+    "desktop": null,
+    "ci": "publish",
+    "useHomeManager": false,
+    "useComin": true,
+    "useStylix": false,
+    "useAgenix": true,
+    "allowSystemSubstitutes": true,
+    "stateVersion": "26.05"
+  },
+  "vps": {
+    "system": "x86_64-linux",
+    "desktop": null,
+    "ci": "cache",
+    "useHomeManager": true,
+    "useComin": false,
+    "useStylix": false,
+    "useAgenix": false,
+    "allowSystemSubstitutes": true,
+    "stateVersion": "25.05"
+  }
+}

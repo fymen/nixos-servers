@@ -1,0 +1,30 @@
+#+title: nixos-servers · 服务器迁移
+
+本仓库处于并行验证阶段。生产配置和发布入口仍在 [[https://github.com/fymen/play-with-nixOS][play-with-nixOS]]。
+这里仅导出 =lib.migration= 供离线检查。当前没有可激活的系统或发布工作流。
+
+* 范围
+
+| 主机 | 迁移内容 | 现有 Comin | 现有激活方式 |
+|------+----------+------------+--------------|
+| 104-vps | 中继与监控 | 是 | switch |
+| oracle-vps | 网络及用户服务 | 是 | switch |
+| racknerd-vps | 中继与监控 | 是 | switch |
+| vps | 独立服务与缓存构建 | 否 | 手动 |
+
+* 本地验证
+
+需要 Nix、GNU Make、Python 3.11 及以上版本和 Git。以下前两条命令不使用网络或其他仓库。
+
+#+begin_src sh
+make check
+make report
+# 可选。在有原仓库和已缓存输入的机器上复核固定历史提交。
+make compare SOURCE=../play-with-nixOS
+#+end_src
+
+[[file:inventory/hosts.json][主机清单]]只收录非敏感字段。[[file:migration/baseline.json][迁移基线]]绑定原提交、锁文件、主机目录、断言名称和系统派生路径的 SHA-256。
+=make compare= 从固定 Git 对象读取并离线求值，输入缺失会报错。输出不包含 Nix store 路径或私有输入。
+该检查验证基线能否复现。新系统配置迁入后还要比较候选值和实际运行行为。
+
+下一步见 [[file:docs/decisions/0001-parallel-migration.org][迁移决策]]。

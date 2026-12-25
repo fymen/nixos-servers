@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": {
+    "repository": "fymen/play-with-nixOS",
+    "commit": "63880d9c1d3d1feaca1e78394267d253bb081654",
+    "lockBlob": "f81dcd97a95830f66e4303a1158535e22d92ee80",
+    "checksBlob": "3ad0de908f5e1caae0460ca8b5d5fbd9ec4810f4"
+  },
+  "hosts": {
+    "104-vps": {
+      "tree": "378e77194b45b24b1bc01d694c1b6be075677491",
+      "checks": [
+        "activation",
+        "comin-acceptance",
+        "comin-metrics",
+        "comin-target",
+        "critical-services",
+        "firewall",
+        "nix-trust",
+        "platform",
+        "private-monitor",
+        "ssh",
+        "system-version"
+      ],
+      "drvSha256": "1d9576548edc6c1a5bcfb70043432146e73dbccaa1ef9284ae0012ddf23d38cc"
+    },
+    "oracle-vps": {
+      "tree": "11e0604135a56a67808c8448d164379cafb2e29f",
+      "checks": [
+        "activation",
+        "comin-acceptance",
+        "comin-metrics",
+        "comin-target",
+        "critical-services",
+        "firewall",
+        "home-version",
+        "nix-trust",
+        "platform",
+        "ssh",
+        "system-version"
+      ],
+      "drvSha256": "e3d944dd36869c8b1a3b5a5a78771976fc109577d91d0cfa480ec8a2dde6fd57"
+    },
+    "racknerd-vps": {
+      "tree": "eb6da577264c873e8a3499a47396ba98c4cf12bb",
+      "checks": [
+        "activation",
+        "comin-acceptance",
+        "comin-metrics",
+        "comin-target",
+        "critical-services",
+        "firewall",
+        "nix-trust",
+        "platform",
+        "private-monitor",
+        "ssh",
+        "system-version"
+      ],
+      "drvSha256": "eca929f482f10d819303f572a1dbde8597cef15f62ea9b317ede35c72c4d3e83"
+    },
+    "vps": {
+      "tree": "9f6f22d67c63b015e6b56e3b434e3cf742ed7f7f",
+      "checks": [
+        "activation",
+        "critical-services",
+        "firewall",
+        "home-version",
+        "nix-trust",
+        "platform",
+        "ssh",
+        "system-version"
+      ],
+      "drvSha256": "e864108dd3de5056d86253b5d13dff50e64e6f6aa9e0bf21ac1f92cdf39fd821"
+    }
+  }
+}

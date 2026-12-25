@@ -1,0 +1,13 @@
+.direnv/
+.env
+.env.*
+*.key
+*.pem
+*.age
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+result
+result-*
+.local/
