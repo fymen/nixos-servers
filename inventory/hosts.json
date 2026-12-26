@@ -8,7 +8,12 @@
     "useStylix": false,
     "useAgenix": true,
     "allowSystemSubstitutes": true,
-    "stateVersion": "26.11"
+    "stateVersion": "26.11",
+    "username": "root",
+    "criticalServices": [
+      "xray",
+      "tailscaled"
+    ]
   },
   "oracle-vps": {
     "system": "x86_64-linux",
@@ -19,7 +24,12 @@
     "useStylix": false,
     "useAgenix": true,
     "allowSystemSubstitutes": true,
-    "stateVersion": "26.05"
+    "stateVersion": "26.05",
+    "username": "oscar",
+    "criticalServices": [
+      "xray",
+      "tsubasa"
+    ]
   },
   "racknerd-vps": {
     "system": "x86_64-linux",
@@ -30,7 +40,13 @@
     "useStylix": false,
     "useAgenix": true,
     "allowSystemSubstitutes": true,
-    "stateVersion": "26.05"
+    "stateVersion": "26.05",
+    "username": "oscar",
+    "criticalServices": [
+      "cf-relay-xray",
+      "cf-relay-tunnel",
+      "tsubasa"
+    ]
   },
   "vps": {
     "system": "x86_64-linux",
@@ -41,6 +57,11 @@
     "useStylix": false,
     "useAgenix": false,
     "allowSystemSubstitutes": true,
-    "stateVersion": "25.05"
+    "stateVersion": "25.05",
+    "username": "hildar",
+    "criticalServices": [
+      "nginx",
+      "tailscaled"
+    ]
   }
 }

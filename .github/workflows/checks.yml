@@ -1,0 +1,31 @@
+name: Migration checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086
+      - name: Inventory, tests and credential scan
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          nix develop --no-update-lock-file --command make scan-secrets
+          make check
+          make lint
+          nix develop --no-update-lock-file --command make unit
+      - name: Evaluate server assertions and systems
+        run: make check-public > /dev/null 2>&1
+      - name: Preview incremental cost
+        if: github.event_name == 'pull_request'
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -IB scripts/ci_checks.py cost
